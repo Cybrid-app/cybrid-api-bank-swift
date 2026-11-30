@@ -19,6 +19,7 @@ public struct PostPlanDestinationAccountBankModel: Codable, JSONEncodable, Hasha
         case wire = "wire"
         case rtp = "rtp"
         case etransfer = "etransfer"
+        case book = "book"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** The destination account's identifier. */

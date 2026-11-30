@@ -56,6 +56,7 @@ public struct PostBankAccountDetailsBankModel: Codable, JSONEncodable, Hashable 
         case fps = "FPS"
         case alipay = "ALIPAY"
         case unspecified = "UNSPECIFIED"
+        case book = "BOOK"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public enum BankCodeTypeBankModel: String, Codable, CaseIterable, CaseIterableDefaultsLast {
@@ -91,7 +92,7 @@ public struct PostBankAccountDetailsBankModel: Codable, JSONEncodable, Hashable 
     public var accountIdentifier: String
     /** The type of account identifier. Must be VPA for UPI rails, CPF, CNPJ, PHONE_NUMBER, EMAIL, or RANDOM for PIX rails, EMAIL or PHONE_NUMBER for Interac e-Transfer rails, and PHONE_NUMBER for mobile wallet rails. Required when payment_rail is UPI, payment_rail is PIX, payment_rail is ETRANSFER, payment_rail is EASY_PAISA, payment_rail is FINJA, payment_rail is JAZZ_CASH, payment_rail is NAYA_PAY, payment_rail is SADA_PAY, payment_rail is MPESA, or payment_rail is ALIPAY. */
     public var accountIdentifierType: AccountIdentifierTypeBankModel?
-    /** The payment rail used for the account. */
+    /** The payment rail used for the account. BOOK pays an account held at the same bank by an in-bank transfer. */
     public var paymentRail: PaymentRailBankModel
     /** The type of bank code. Required when payment_rail is EFT, payment_rail is ACH, payment_rail is RTP, payment_rail is FEDNOW, payment_rail is WIRE, payment_rail is SPEI, payment_rail is PIX, payment_rail is COELSA, payment_rail is PSE, payment_rail is IFSC, payment_rail is SBP, payment_rail is BEFTN, payment_rail is NGBANK, payment_rail is LBTR, payment_rail is SEPA, payment_rail is KEBANK, payment_rail is HKBANK, payment_rail is CNBANK, payment_rail is FPS, or payment_rail is UNSPECIFIED. */
     public var bankCodeType: BankCodeTypeBankModel?

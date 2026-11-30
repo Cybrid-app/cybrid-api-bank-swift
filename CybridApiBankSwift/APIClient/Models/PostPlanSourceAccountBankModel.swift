@@ -19,6 +19,7 @@ public struct PostPlanSourceAccountBankModel: Codable, JSONEncodable, Hashable {
         case wire = "wire"
         case rtp = "rtp"
         case etransfer = "etransfer"
+        case book = "book"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** The source account's identifier. */
