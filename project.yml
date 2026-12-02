@@ -7,7 +7,7 @@ targets:
     sources: [CybridApiBankSwift/APIClient]
     info:
       path: ./Info.plist
-      version: 0.129.1716
+      version: 0.129.1717
     settings:
       APPLICATION_EXTENSION_API_ONLY: true
     scheme: {}
