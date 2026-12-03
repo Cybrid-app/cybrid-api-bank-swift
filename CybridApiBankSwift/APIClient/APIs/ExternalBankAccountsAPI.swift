@@ -188,14 +188,15 @@ open class ExternalBankAccountsAPI {
      - parameter bankGuid: (query) Comma separated bank_guids to list external_bank_accounts for. (optional)
      - parameter customerGuid: (query) Comma separated customer_guids to list external_bank_accounts for. (optional)
      - parameter counterpartyGuid: (query) Comma separated counterparty_guids to list external_bank_accounts for. (optional)
+     - parameter holderGuid: (query) Comma separated guids of the direct holder (customer, counterparty or bank) to list external_bank_accounts for. A customer guid matches only the external_bank_accounts the customer holds itself, not those of its counterparties. (optional)
      - parameter asset: (query) Comma separated assets to list external_bank_accounts for. (optional)
      - parameter state: (query) Comma separated states to list external_bank_accounts for. Filtering by \&quot;completed\&quot; and \&quot;unverified\&quot; states is only supported for individual customer accounts. (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the result
      */
     @discardableResult
-    open class func listExternalBankAccounts(page: Int? = nil, perPage: Int? = nil, guid: String? = nil, bankGuid: String? = nil, customerGuid: String? = nil, counterpartyGuid: String? = nil, asset: String? = nil, state: String? = nil, apiResponseQueue: DispatchQueue = CybridApiBankSwiftAPI.apiResponseQueue, completion: @escaping ((_ result: Swift.Result<ExternalBankAccountListBankModel, ErrorResponse>) -> Void)) -> RequestTask {
-        return listExternalBankAccountsWithRequestBuilder(page: page, perPage: perPage, guid: guid, bankGuid: bankGuid, customerGuid: customerGuid, counterpartyGuid: counterpartyGuid, asset: asset, state: state).execute(apiResponseQueue) { result in
+    open class func listExternalBankAccounts(page: Int? = nil, perPage: Int? = nil, guid: String? = nil, bankGuid: String? = nil, customerGuid: String? = nil, counterpartyGuid: String? = nil, holderGuid: String? = nil, asset: String? = nil, state: String? = nil, apiResponseQueue: DispatchQueue = CybridApiBankSwiftAPI.apiResponseQueue, completion: @escaping ((_ result: Swift.Result<ExternalBankAccountListBankModel, ErrorResponse>) -> Void)) -> RequestTask {
+        return listExternalBankAccountsWithRequestBuilder(page: page, perPage: perPage, guid: guid, bankGuid: bankGuid, customerGuid: customerGuid, counterpartyGuid: counterpartyGuid, holderGuid: holderGuid, asset: asset, state: state).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(.success(response.body))
@@ -221,11 +222,12 @@ open class ExternalBankAccountsAPI {
      - parameter bankGuid: (query) Comma separated bank_guids to list external_bank_accounts for. (optional)
      - parameter customerGuid: (query) Comma separated customer_guids to list external_bank_accounts for. (optional)
      - parameter counterpartyGuid: (query) Comma separated counterparty_guids to list external_bank_accounts for. (optional)
+     - parameter holderGuid: (query) Comma separated guids of the direct holder (customer, counterparty or bank) to list external_bank_accounts for. A customer guid matches only the external_bank_accounts the customer holds itself, not those of its counterparties. (optional)
      - parameter asset: (query) Comma separated assets to list external_bank_accounts for. (optional)
      - parameter state: (query) Comma separated states to list external_bank_accounts for. Filtering by \&quot;completed\&quot; and \&quot;unverified\&quot; states is only supported for individual customer accounts. (optional)
      - returns: RequestBuilder<ExternalBankAccountListBankModel> 
      */
-    open class func listExternalBankAccountsWithRequestBuilder(page: Int? = nil, perPage: Int? = nil, guid: String? = nil, bankGuid: String? = nil, customerGuid: String? = nil, counterpartyGuid: String? = nil, asset: String? = nil, state: String? = nil) -> RequestBuilder<ExternalBankAccountListBankModel> {
+    open class func listExternalBankAccountsWithRequestBuilder(page: Int? = nil, perPage: Int? = nil, guid: String? = nil, bankGuid: String? = nil, customerGuid: String? = nil, counterpartyGuid: String? = nil, holderGuid: String? = nil, asset: String? = nil, state: String? = nil) -> RequestBuilder<ExternalBankAccountListBankModel> {
         let localVariablePath = "/api/external_bank_accounts"
         let localVariableURLString = CybridApiBankSwiftAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -238,6 +240,7 @@ open class ExternalBankAccountsAPI {
             "bank_guid": bankGuid?.encodeToJSON(),
             "customer_guid": customerGuid?.encodeToJSON(),
             "counterparty_guid": counterpartyGuid?.encodeToJSON(),
+            "holder_guid": holderGuid?.encodeToJSON(),
             "asset": asset?.encodeToJSON(),
             "state": state?.encodeToJSON(),
         ])
