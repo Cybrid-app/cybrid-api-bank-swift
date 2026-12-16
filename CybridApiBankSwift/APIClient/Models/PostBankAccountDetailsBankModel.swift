@@ -34,6 +34,7 @@ public struct PostBankAccountDetailsBankModel: Codable, JSONEncodable, Hashable 
         case wire = "WIRE"
         case spei = "SPEI"
         case pix = "PIX"
+        case ted = "TED"
         case coelsa = "COELSA"
         case pse = "PSE"
         case etransfer = "ETRANSFER"
@@ -73,6 +74,7 @@ public struct PostBankAccountDetailsBankModel: Codable, JSONEncodable, Hashable 
         case swiftBic = "SWIFT_BIC"
         case cbn = "CBN"
         case sortCode = "SORT_CODE"
+        case compe = "COMPE"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public enum AccountTypeBankModel: String, Codable, CaseIterable, CaseIterableDefaultsLast {
@@ -96,20 +98,23 @@ public struct PostBankAccountDetailsBankModel: Codable, JSONEncodable, Hashable 
     public var accountIdentifierType: AccountIdentifierTypeBankModel?
     /** The payment rail used for the account. BOOK pays an account held at the same bank by an in-bank transfer. */
     public var paymentRail: PaymentRailBankModel
-    /** The type of bank code. Required when payment_rail is EFT, payment_rail is ACH, payment_rail is RTP, payment_rail is FEDNOW, payment_rail is WIRE, payment_rail is SPEI, payment_rail is PIX, payment_rail is COELSA, payment_rail is PSE, payment_rail is IFSC, payment_rail is SBP, payment_rail is BEFTN, payment_rail is NGBANK, payment_rail is LBTR, payment_rail is SEPA, payment_rail is KEBANK, payment_rail is HKBANK, payment_rail is CNBANK, payment_rail is FPS, or payment_rail is UNSPECIFIED. */
+    /** The type of bank code. Required when payment_rail is EFT, payment_rail is ACH, payment_rail is RTP, payment_rail is FEDNOW, payment_rail is WIRE, payment_rail is SPEI, payment_rail is TED, payment_rail is COELSA, payment_rail is PSE, payment_rail is IFSC, payment_rail is SBP, payment_rail is BEFTN, payment_rail is NGBANK, payment_rail is LBTR, payment_rail is SEPA, payment_rail is KEBANK, payment_rail is HKBANK, payment_rail is CNBANK, payment_rail is FPS, or payment_rail is UNSPECIFIED. */
     public var bankCodeType: BankCodeTypeBankModel?
-    /** The type of account. Required when payment_rail is PSE or payment_rail is LBTR. Optional when payment_rail is ACH or payment_rail is WIRE. */
+    /** The type of account. Required when payment_rail is PSE, payment_rail is LBTR, or payment_rail is TED. Optional when payment_rail is ACH or payment_rail is WIRE. */
     public var accountType: AccountTypeBankModel?
+    /** The bank branch code for accounts on the TED payment rail. Required when payment_rail is TED. */
+    public var branchCode: String?
     /** Account designation for India IFSC and UPI accounts (NRE, NRO, RESIDENT_INDIVIDUAL, RESIDENT_CORPORATE, or CORPORATE_NRO). Resident individual is for individual holders; resident corporate and corporate NRO are for business holders. Defaults to NRE when omitted. Optional when payment_rail is IFSC or payment_rail is UPI. */
     public var accountDesignation: AccountDesignationBankModel?
 
-    public init(bankCode: String? = nil, accountIdentifier: String, accountIdentifierType: AccountIdentifierTypeBankModel? = nil, paymentRail: PaymentRailBankModel, bankCodeType: BankCodeTypeBankModel? = nil, accountType: AccountTypeBankModel? = nil, accountDesignation: AccountDesignationBankModel? = nil) {
+    public init(bankCode: String? = nil, accountIdentifier: String, accountIdentifierType: AccountIdentifierTypeBankModel? = nil, paymentRail: PaymentRailBankModel, bankCodeType: BankCodeTypeBankModel? = nil, accountType: AccountTypeBankModel? = nil, branchCode: String? = nil, accountDesignation: AccountDesignationBankModel? = nil) {
         self.bankCode = bankCode
         self.accountIdentifier = accountIdentifier
         self.accountIdentifierType = accountIdentifierType
         self.paymentRail = paymentRail
         self.bankCodeType = bankCodeType
         self.accountType = accountType
+        self.branchCode = branchCode
         self.accountDesignation = accountDesignation
     }
 
@@ -120,6 +125,7 @@ public struct PostBankAccountDetailsBankModel: Codable, JSONEncodable, Hashable 
         case paymentRail = "payment_rail"
         case bankCodeType = "bank_code_type"
         case accountType = "account_type"
+        case branchCode = "branch_code"
         case accountDesignation = "account_designation"
     }
 
@@ -133,6 +139,7 @@ public struct PostBankAccountDetailsBankModel: Codable, JSONEncodable, Hashable 
         try container.encode(paymentRail, forKey: .paymentRail)
         try container.encodeIfPresent(bankCodeType, forKey: .bankCodeType)
         try container.encodeIfPresent(accountType, forKey: .accountType)
+        try container.encodeIfPresent(branchCode, forKey: .branchCode)
         try container.encodeIfPresent(accountDesignation, forKey: .accountDesignation)
     }
 }
