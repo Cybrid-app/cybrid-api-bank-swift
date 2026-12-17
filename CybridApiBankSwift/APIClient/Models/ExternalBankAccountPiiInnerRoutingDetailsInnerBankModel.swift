@@ -42,6 +42,8 @@ public struct ExternalBankAccountPiiInnerRoutingDetailsInnerBankModel: Codable, 
         case cnbank = "CNBANK"
         case fps = "FPS"
         case alipay = "ALIPAY"
+        case bkash = "BKASH"
+        case nagad = "NAGAD"
         case unspecified = "UNSPECIFIED"
         case book = "BOOK"
         case unknownDefaultOpenApi = "unknown_default_open_api"
@@ -58,7 +60,7 @@ public struct ExternalBankAccountPiiInnerRoutingDetailsInnerBankModel: Codable, 
     public var routingNumberType: String?
     /** The routing number. Null for an identifier-only account, such as an Interac e-Transfer email or phone number. */
     public var routingNumber: String?
-    /** The payment rail this routing entry is configured for; one of EFT, ACH, RTP, FEDNOW, WIRE, SPEI, PIX, TED, COELSA, PSE, ETRANSFER, IFSC, UPI, SBP, BEFTN, NGBANK, LBTR, SEPA, EASY_PAISA, FINJA, JAZZ_CASH, NAYA_PAY, SADA_PAY, KEBANK, HKBANK, MPESA, CNBANK, FPS, ALIPAY, UNSPECIFIED, or BOOK. Null for accounts that did not specify a rail. */
+    /** The payment rail this routing entry is configured for; one of EFT, ACH, RTP, FEDNOW, WIRE, SPEI, PIX, TED, COELSA, PSE, ETRANSFER, IFSC, UPI, SBP, BEFTN, NGBANK, LBTR, SEPA, EASY_PAISA, FINJA, JAZZ_CASH, NAYA_PAY, SADA_PAY, KEBANK, HKBANK, MPESA, CNBANK, FPS, ALIPAY, BKASH, NAGAD, UNSPECIFIED, or BOOK. Null for accounts that did not specify a rail. */
     public var paymentRail: PaymentRailBankModel?
     /** Account designation for India IFSC and UPI accounts; one of NRE, NRO, RESIDENT_INDIVIDUAL, RESIDENT_CORPORATE, or CORPORATE_NRO. Null for non-India accounts. */
     public var accountDesignation: AccountDesignationBankModel?
