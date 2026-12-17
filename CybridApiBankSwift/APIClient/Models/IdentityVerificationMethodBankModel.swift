@@ -24,6 +24,7 @@ public enum IdentityVerificationMethodBankModel: String, Codable, CaseIterable, 
     case attestedDatabase = "attested_database"
     case database = "database"
     case watchlists = "watchlists"
+    case taxCertification = "tax_certification"
     case attestedOwnership = "attested_ownership"
     case accountOwnership = "account_ownership"
     case unknownDefaultOpenApi = "unknown_default_open_api"

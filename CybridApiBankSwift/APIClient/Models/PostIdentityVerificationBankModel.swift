@@ -39,6 +39,7 @@ public struct PostIdentityVerificationBankModel: Codable, JSONEncodable, Hashabl
         case attestedIdAndDatabase = "attested_id_and_database"
         case attestedDatabase = "attested_database"
         case database = "database"
+        case taxCertification = "tax_certification"
         case attestedOwnership = "attested_ownership"
         case accountOwnership = "account_ownership"
         case unknownDefaultOpenApi = "unknown_default_open_api"
