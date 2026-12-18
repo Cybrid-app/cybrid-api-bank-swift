@@ -10,18 +10,22 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Fields specific to the message code. May be absent or empty. Optional when message_code is invalid_subject. */
+/** Fields specific to the message code. May be absent or empty. Optional when message_code is invalid_subject or message_code is idempotency_key_not_replayable. */
 public struct ErrorResponseDetailsBankModel: Codable, JSONEncodable, Hashable {
 
     /** The values accepted, any one of which is enough. Optional when message_code is invalid_subject. */
     public var allowedValues: [String]?
+    /** The guid of the existing resource. Optional when message_code is idempotency_key_not_replayable. */
+    public var resourceGuid: String?
 
-    public init(allowedValues: [String]? = nil) {
+    public init(allowedValues: [String]? = nil, resourceGuid: String? = nil) {
         self.allowedValues = allowedValues
+        self.resourceGuid = resourceGuid
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case allowedValues = "allowed_values"
+        case resourceGuid = "resource_guid"
     }
 
     // Encodable protocol methods
@@ -29,6 +33,7 @@ public struct ErrorResponseDetailsBankModel: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowedValues, forKey: .allowedValues)
+        try container.encodeIfPresent(resourceGuid, forKey: .resourceGuid)
     }
 }
 
