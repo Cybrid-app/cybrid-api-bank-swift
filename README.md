@@ -3,7 +3,7 @@
 > [!WARNING]
 > **This Swift client is deprecated and no longer published.** v0.129.1849 is the last release; it receives no API updates, fixes or security updates, and this repository is archived. Existing Swift Package Manager installs keep resolving.
 >
-> The bank client cannot decode amount fields (prices, quotes, trades, account balances), which the API returns as integers.
+> Amount fields typed as strings (account balances, quote and trade amounts, and others) fail to decode, because the API returns integers.
 >
 > To call the Cybrid APIs from Swift, generate a client from our [OpenAPI schema](https://docs.cybrid.xyz/reference), for example with [openapi-generator](https://openapi-generator.tech/docs/generators/swift6) (`swift6`). Maintained clients: [Python](https://github.com/Cybrid-app/cybrid-api-bank-python), [Ruby](https://github.com/Cybrid-app/cybrid-api-bank-ruby), [TypeScript](https://github.com/Cybrid-app/cybrid-api-bank-typescript).
 
