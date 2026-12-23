@@ -1,5 +1,12 @@
 # Swift5 API client for CybridApiBankSwift
 
+> [!WARNING]
+> **This Swift client is deprecated and no longer published.** v0.129.1849 is the last release; it receives no API updates, fixes or security updates, and this repository is archived. Existing Swift Package Manager installs keep resolving.
+>
+> Amount fields typed as strings (account balances, quote and trade amounts, and others) fail to decode, because the API returns integers.
+>
+> To call the Cybrid APIs from Swift, generate a client from our [OpenAPI schema](https://docs.cybrid.xyz/reference), for example with [openapi-generator](https://openapi-generator.tech/docs/generators/swift6) (`swift6`). Maintained clients: [Python](https://github.com/Cybrid-app/cybrid-api-bank-python), [Ruby](https://github.com/Cybrid-app/cybrid-api-bank-ruby), [TypeScript](https://github.com/Cybrid-app/cybrid-api-bank-typescript).
+
 # Cybrid API documentation
 
 Welcome to Cybrid, an all-in-one crypto platform that enables you to easily **build** and **launch** white-label crypto products or services.
